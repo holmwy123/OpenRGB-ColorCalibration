@@ -1,0 +1,10 @@
+build/
+out/
+*.dll
+*.so
+*.o
+*.obj
+Makefile*
+.qmake.stash
+moc_*
+*.user

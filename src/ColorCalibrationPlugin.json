@@ -1,0 +1,8 @@
+{
+    "Id": "ColorCalibrationPlugin",
+    "Name": "Color Calibration",
+    "VersionStr": "1.0.0",
+    "Commit": "",
+    "Url": "https://github.com/holmwy123/OpenRGB-ColorCalibration",
+    "OpenRGBPluginAPIVersion": 5
+}

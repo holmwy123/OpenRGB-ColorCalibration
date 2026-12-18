@@ -1,0 +1,23 @@
+name: Build plugin
+on: [push, workflow_dispatch]
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.3"
+          arch: win64_msvc2022_64
+      - uses: ilammy/msvc-dev-cmd@v1
+      - shell: cmd
+        run: |
+          mkdir out && cd out
+          qmake ..\ColorCalibrationPlugin.pro CONFIG+=release CONFIG-=debug
+          nmake /nologo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ColorCalibrationPlugin-windows-x64
+          path: out/**/ColorCalibrationPlugin.dll
+          if-no-files-found: error
