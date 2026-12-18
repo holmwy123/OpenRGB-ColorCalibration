@@ -14,18 +14,20 @@ No build tools? Put this folder in a GitHub repository. The included workflow bu
 
 ## Match your devices
 
-1. Stop running effects and open the **Color Calibration** tab.
-2. Press **Start matching**. Everything turns white.
-3. Select the RAM. If it looks too yellow, click **Yellow** until it matches the rest. Hold the button to go faster.
-4. Check gray and the other colors. If only gray is off, adjust **Midtones**.
-5. With identical sticks, press **Copy to identical devices**.
-6. Press **Done matching**. Your lighting comes back, corrected.
+1. Stop any running effects and open the **Color Calibration** tab.
+2. Press **Start matching**. Every device turns white.
+3. Pick the device whose white looks closest to true white, or the one you like best, as your reference. Leave it alone.
+4. Select a device that looks different. Under "Compared to the others, it looks too...", click the color it leans toward. For example, if it looks warmer than the rest, click **Yellow**. If it looks cooler, click **Blue**. Each click is a small step. Keep clicking until it matches. You can also hold the button down to keep stepping.
+5. Repeat for every device that doesn't match. Use **Bright** and **Dim** if one is brighter or darker than the rest.
+6. Check the other test colors. If white matches but gray doesn't, adjust **Midtones**.
+7. With several identical devices, such as matching RAM sticks, calibrate one and press **Copy to identical devices**.
+8. Press **Done matching**. Your normal lighting comes back, corrected.
 
-Parts connected to motherboard headers appear under the motherboard and can each have their own setting.
+Devices with several zones, such as motherboard headers, list each zone separately so they can have their own setting. Use the sliders under **Fine tuning** for exact values, and switch **Corrections on** off for a moment to compare before and after.
 
 ## Good to know
 
-- Correcting a yellow cast means turning red and green down, so the RAM gets a little dimmer. LEDs cannot go past full power. If it is now too dim, lower the brightness of the others.
+- Correcting a color cast means turning the stronger colors down, so a corrected device gets a little dimmer. LEDs cannot go past full power. If it is now too dim, lower the brightness of the others.
 - Effects built into the hardware that pick their own colors, such as Rainbow, cannot be corrected. Single-color hardware modes can.
 - OpenRGB has to be running, so turn on **Settings > Minimize on Close** to keep it in the tray.
 - It does not work with the OpenRGB **system service**. If the Color Calibration tab lists no devices but the Devices tab does, the service is controlling your hardware. Stop and disable it from an admin terminal (`Stop-Service OpenRGB`, `Set-Service OpenRGB -StartupType Disabled`) and run OpenRGB as administrator instead.
